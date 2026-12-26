@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { GAME_MAX, Game, MODES, Mode, Movie, POINTS, ROUNDS, byId, dailyRounds, gameScore, load, longTitle, randomRounds, shareText, takeGuess, titleHint, update } from './game'
 import { GuessInput } from './GuessInput'
+import { Reels } from './Reels'
 
 const fmt = (n: number) => n.toLocaleString('en-US')
 const CLUES: Record<Mode, string[]> = {
@@ -33,12 +34,12 @@ export function Play({ mode, day }: { mode: Mode; day: string | null }) {
   const film = reviewing ? byId.get(game.rounds[n].id)! : films[n], done = reviewing ? game.rounds[n] : null
   const clues = done ? 3 : game.clues, wrong = game.wrong ?? []
   return (
-    <section className="play">
+    <section className={`play ${mode}`}>
       <div className="bar">
         <h1>{info.name}</h1>
-        <div className="level"><ol className="pips" aria-label={`Round ${n + 1} of ${ROUNDS}`}>
-          {films.map((_, i) => <li key={i} className={game.rounds[i] ? (game.rounds[i].score ? 'won' : 'lost') : i === n ? 'now' : ''} />)}
-        </ol><span>{film.level}</span></div>
+        <div className="level" role="img" aria-label={`Film ${n + 1} of ${ROUNDS}, ${film.level}`}>
+          <Reels done={game.rounds.length} total={ROUNDS} /><span>Film {n + 1} of {ROUNDS}, {film.level}</span>
+        </div>
         <p><strong>{fmt(gameScore(game))}</strong> / {fmt(GAME_MAX)}</p>
       </div>
       <Stage key={film.id} mode={mode} film={film} clues={clues} />
@@ -88,7 +89,7 @@ function Stage({ mode, film, clues }: { mode: Mode; film: Movie; clues: number }
       {film.portraits!.map((p, i) => (
         <li key={p.name}>
           {i < 2 || clues >= 1 ? <Face src={p.img} alt={clues >= 2 ? p.name : `Actor ${i + 1}`} /> : <div className="blank">?</div>}
-          <span>{clues >= 2 ? p.name : '\u00a0'}</span>
+          {clues >= 2 && <span>{p.name}</span>}
         </li>
       ))}
     </ul>
@@ -128,8 +129,8 @@ function Player({ url }: { url: string }) {
     <div className="player">
       <audio ref={audio} src={url} preload="auto" onPlay={() => setOn(true)} onPause={() => setOn(false)} onError={() => setBad(true)}
         onTimeUpdate={e => setPos(e.currentTarget.currentTime / (e.currentTarget.duration || 30))} />
+      <Reels done={pos} total={1} spin={on} />
       <button className="primary" onClick={toggle}>{on ? 'Pause' : 'Play the music'}</button>
-      <div className="track"><i style={{ transform: `scaleX(${pos})` }} /></div>
       <label>Volume <input type="range" min="0" max="1" step="0.05" value={vol} onChange={e => setVol(+e.target.value)} /></label>
       {bad && <p>The preview didn't load. You can still open clues and guess.</p>}
     </div>

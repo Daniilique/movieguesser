@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { DAY_MAX, FIRST_DAY, MODES, ROUNDS, Save, addDays, dayKey, dayNumber, dayScore, gameScore, isPlayable, load, stats } from './game'
+import { DAY_MAX, FIRST_DAY, MODES, ROUNDS, Save, addDays, dailyMoviedle, dayKey, dayNumber, dayScore, gameScore, isPlayable, load, stats } from './game'
 import { Play } from './Play'
 import { Moviedle } from './Moviedle'
+import { Reels } from './Reels'
 
 const fmt = (n: number) => n.toLocaleString('en-US')
 const longDate = (key: string) => new Date(key + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' })
@@ -30,7 +31,7 @@ export function App() {
   return (
     <>
       <header className="top">
-        <a className="logo" href="#/">Movie<span>Guessr</span></a>
+        <a className="logo" href="#/">MovieGuessr</a>
         <nav><a href="#/">Today</a><a href="#/archive">Past days</a></nav>
       </header>
       <main>{view}</main>
@@ -45,53 +46,59 @@ export function App() {
 function Home({ day }: { day: string }) {
   const save = load(), rec = save[day], today = dayKey(), s = stats(save)
   const suffix = day === today ? '' : `/${day}`
-  const dle = rec?.dle
+  const dle = rec?.dle, dleDone = dle?.gaveUp || (dle && dle.guesses.includes(dailyMoviedle(day).id))
   return (
     <div className="home">
-      <section className="marquee" aria-labelledby="now">
-        <div className="fascia">
-          <h1 id="now">{day === today ? 'Now showing' : 'Second run'}</h1>
-          <p>No. {dayNumber(day)}<br />{longDate(day)}</p>
-        </div>
-        <ul className="board">
-          {MODES.map(m => {
-            const g = rec?.games[m.id], n = g?.rounds.length ?? 0
-            return (
-              <li key={m.id}>
-                <a href={`#/play/${m.id}${suffix}`}>
-                  <b>{m.name}</b>
-                  <span className="blurb">{m.blurb}</span>
-                  <span className="state">{n === ROUNDS ? <strong>{fmt(gameScore(g))}</strong> : n > 0 || g?.clues ? `Round ${n + 1} of ${ROUNDS}` : 'Play'}</span>
-                </a>
-              </li>
-            )
-          })}
-          <li>
-            <a href={`#/play/moviedle${suffix}`}>
-              <b>Moviedle</b>
-              <span className="blurb">Track down the film of the day by comparing guesses</span>
-              <span className="state">{dle?.gaveUp ? 'Gave up' : dle?.guesses.length ? `${dle.guesses.length} ${dle.guesses.length === 1 ? 'guess' : 'guesses'}` : 'Play'}</span>
-            </a>
-          </li>
-        </ul>
-        <p className="total">{day === today ? 'Today' : 'This day'} <strong>{fmt(dayScore(rec))}</strong> / {fmt(DAY_MAX)}</p>
-      </section>
-      <aside>
-        <h2>Your run</h2>
-        <dl className="stats">
-          <div><dt>Current streak</dt><dd>{s.current} {s.current === 1 ? 'day' : 'days'}</dd></div>
-          <div><dt>Best streak</dt><dd>{s.best} {s.best === 1 ? 'day' : 'days'}</dd></div>
-          <div><dt>Days played</dt><dd>{s.played}</dd></div>
-          <div><dt>Best day</dt><dd>{fmt(s.top)}</dd></div>
-        </dl>
-        <h2>Keep playing</h2>
-        <p>Three random films at a time, no limit. These don't count towards your score.</p>
-        <p className="chips">
-          {MODES.map(m => <a key={m.id} href={`#/unlimited/${m.id}`}>{m.name}</a>)}
-          <a href="#/unlimited/moviedle">Moviedle</a>
-        </p>
-      </aside>
+      <div className="today">
+        <h1>{day === today ? 'Today’s tapes' : `Tapes from ${longDate(day)}`}</h1>
+        <p>{day === today ? 'Five movie games, new films every day.' : 'Replays score, but don’t count towards your streak.'}</p>
+        <p className="total"><strong>{fmt(dayScore(rec))}</strong> of {fmt(DAY_MAX)} points</p>
+      </div>
+      <ul className="board">
+        {MODES.map(m => {
+          const g = rec?.games[m.id], n = g?.rounds.length ?? 0
+          return (
+            <Tape key={m.id} id={m.id} name={m.name} blurb={m.blurb} href={`#/play/${m.id}${suffix}`} done={n} total={ROUNDS}
+              state={n === ROUNDS ? `${fmt(gameScore(g))} points` : n > 0 || g?.clues ? `Film ${n + 1} of ${ROUNDS}` : 'Play'} />
+          )
+        })}
+        <Tape id="moviedle" name="Moviedle" blurb="Find the film of the day by comparing guesses" href={`#/play/moviedle${suffix}`}
+          done={dleDone ? 1 : 0} total={1}
+          state={dle?.gaveUp ? 'Gave up' : dle?.guesses.length ? `${dle.guesses.length} ${dle.guesses.length === 1 ? 'guess' : 'guesses'}` : 'Play'} />
+      </ul>
+      <div className="below">
+        <section>
+          <h2>Keep playing</h2>
+          <p>Random films, as many as you like. These don’t change your score.</p>
+          <p className="chips">
+            {MODES.map(m => <a key={m.id} href={`#/unlimited/${m.id}`}>{m.name}</a>)}
+            <a href="#/unlimited/moviedle">Moviedle</a>
+          </p>
+        </section>
+        <section>
+          <h2>Your streak</h2>
+          <dl className="stats">
+            <div><dt>Now</dt><dd>{s.current} {s.current === 1 ? 'day' : 'days'}</dd></div>
+            <div><dt>Longest</dt><dd>{s.best} {s.best === 1 ? 'day' : 'days'}</dd></div>
+            <div><dt>Days played</dt><dd>{s.played}</dd></div>
+            <div><dt>Best day</dt><dd>{fmt(s.top)}</dd></div>
+          </dl>
+        </section>
+      </div>
     </div>
+  )
+}
+
+function Tape({ id, name, blurb, href, state, done, total }: { id: string; name: string; blurb: string; href: string; state: string; done: number; total: number }) {
+  return (
+    <li className={`tape ${id}`}>
+      <a href={href}>
+        <b>{name}</b>
+        <span className="blurb">{blurb}</span>
+        <Reels done={done} total={total} />
+        <span className="state">{state}</span>
+      </a>
+    </li>
   )
 }
 
@@ -105,7 +112,7 @@ function Archive() {
       <ul>
         {days.map(d => {
           const done = MODES.filter(m => save[d]?.games[m.id]?.rounds.length === ROUNDS).length
-          return <li key={d}><a href={`#/day/${d}`}><b>{dayNumber(d)}</b><span>{longDate(d)}</span><span>{done ? `${fmt(dayScore(save[d]))}, ${done} of 4 played` : 'Not played'}</span></a></li>
+          return <li key={d}><a href={`#/day/${d}`}><b>{dayNumber(d)}</b><span>{longDate(d)}</span><span>{done ? `${fmt(dayScore(save[d]))}, ${done} of 4 games` : 'Not played'}</span></a></li>
         })}
       </ul>
     </section>
