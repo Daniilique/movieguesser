@@ -14,7 +14,7 @@ describe('data', () => {
     for (const m of g.movies) {
       expect(m.genres.length, m.title).toBeGreaterThan(0)
       expect(m.directors.length, m.title).toBeGreaterThan(0)
-      expect(m.runtime, m.title).toBeGreaterThan(70)
+      expect(m.runtime, m.title).toBeGreaterThan(60)
       expect(m.runtime, m.title).toBeLessThan(260)
       if (m.frames) expect(new Set(m.frames).size, m.title).toBe(3)
       if (m.portraits) expect(m.portraits.length, m.title).toBe(4)

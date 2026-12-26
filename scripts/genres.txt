@@ -103,3 +103,62 @@ Comedy, Drama: Juno
 Thriller, Romance: Vertigo
 Thriller: Rear Window
 Western, Comedy: Butch Cassidy and the Sundance Kid
+Fantasy, Adventure: Harry Potter and the Chamber of Secrets; Harry Potter and the Goblet of Fire; Harry Potter and the Deathly Hallows – Part 2; The NeverEnding Story
+Sci-Fi, Adventure: Star Wars: Episode III – Revenge of the Sith; Star Wars: Episode I – The Phantom Menace; Rogue One; Ready Player One; The Hunger Games: Catching Fire; Divergent; The Maze Runner
+Action, Sci-Fi: Spider-Man 2; The Amazing Spider-Man; Spider-Man: Homecoming; Captain America: The First Avenger; Captain America: The Winter Soldier; Captain Marvel; Black Widow; Superman; X-Men: Days of Future Past; World War Z; I, Robot
+Action, Fantasy: Thor; Blade; Hellboy
+Action, Sci-Fi, Comedy: Ant-Man; Guardians of the Galaxy Vol. 2
+Action, Crime: Batman; Point Break; Sherlock Holmes; Baby Driver
+Action, Comedy: Shazam!; Deadpool 2; Jumanji: Welcome to the Jungle; Mr. & Mrs. Smith; Charlie's Angels; Bullet Train; Tropic Thunder; 21 Jump Street
+Animation, Action, Adventure: Incredibles 2; Spider-Man: Across the Spider-Verse
+Animation, Comedy, Family: Toy Story 2; Toy Story 3; Monsters University; A Bug's Life; Shrek 2; Megamind; Minions; Wreck-It Ralph; Lilo & Stitch; Chicken Run; The Simpsons Movie; Fantastic Mr. Fox
+Animation, Adventure, Family: Finding Dory; Puss in Boots: The Last Wish; Bambi; The Super Mario Bros. Movie; The Polar Express
+Animation, Fantasy, Family: Brave; Soul; Luca; Kiki's Delivery Service
+Animation, Musical, Family: Frozen II; Tangled; Hercules; Pocahontas; Snow White and the Seven Dwarfs; Pinocchio; Dumbo; KPop Demon Hunters
+Animation, Sci-Fi: The Iron Giant; Ghost in the Shell
+Comedy, Fantasy: Who Framed Roger Rabbit; Big; Night at the Museum; The Addams Family; Ted; Bruce Almighty
+Comedy, Family: Space Jam; Sonic the Hedgehog; Paddington; Paddington 2; Elf; How the Grinch Stole Christmas; Home Alone 2: Lost in New York; The Parent Trap
+Drama: It's a Wonderful Life; The Karate Kid; Rocky IV; Magnolia; Moneyball; The Blind Side; Erin Brockovich; Philadelphia; The Pursuit of Happyness; Spotlight; Sunset Boulevard; On the Waterfront; A Streetcar Named Desire; Midnight Cowboy; Network; Three Billboards Outside Ebbing, Missouri; Ford v Ferrari; Rush
+Sci-Fi, Comedy, Adventure: Back to the Future Part II; Bill & Ted's Excellent Adventure
+Fantasy, Drama: Big Fish
+Comedy, Music: Wayne's World
+Comedy, Romance: Clueless; 10 Things I Hate About You; Jerry Maguire; 500 Days of Summer; Crazy Rich Asians; Crazy, Stupid, Love.; Shakespeare in Love; Four Weddings and a Funeral; 50 First Dates; Hitch; Roman Holiday; Annie Hall; The 40-Year-Old Virgin; There's Something About Mary
+Drama, Romance: Cruel Intentions; The Fault in Our Stars; Pride & Prejudice; The English Patient; Atonement; Fifty Shades of Grey; Call Me by Your Name; Challengers
+Action, Adventure: The Mummy; National Treasure; Indiana Jones and the Temple of Doom
+Action, Drama: First Blood
+Comedy, Adventure: Crocodile Dundee
+War, Drama: Black Hawk Down; The Bridge on the River Kwai; Das Boot; Downfall
+Crime, Drama: Casino; The Untouchables; Once Upon a Time in America; The Godfather Part II; Donnie Brasco; American Gangster; Killers of the Flower Moon; La Haine
+Crime, Thriller: Training Day; Jackie Brown; Murder on the Orient Express; The Girl with the Dragon Tattoo
+Thriller, Romance: Fatal Attraction
+Drama, Adventure: Thelma & Louise; Lawrence of Arabia; Stand by Me; Life of Pi; Into the Wild
+Drama, Thriller: A Few Good Men; Argo; Saltburn; Conclave; 127 Hours; The Lives of Others
+Comedy, Drama: Risky Business; Garden State; Silver Linings Playbook; The Full Monty; Moonrise Kingdom; The Banshees of Inisherin; Anora; Don't Look Up
+Drama, Comedy: Boogie Nights; The Big Short; Green Book; The Favourite
+Western, Drama: The Hateful Eight; True Grit
+Drama, Music: Almost Famous; Billy Elliot; Elvis; Walk the Line; Ray
+Musical, Drama: Rocketman; Dreamgirls
+Musical, Romance: West Side Story; My Fair Lady
+Horror, Comedy: The Rocky Horror Picture Show; An American Werewolf in London; The Lost Boys
+Horror: Sleepy Hollow; The Omen; Rosemary's Baby; The Texas Chain Saw Massacre; Friday the 13th; The Evil Dead
+Animation, Fantasy, Romance: Corpse Bride
+Horror, Thriller: The Others; Final Destination; Us; Train to Busan; Sinners; Bird Box
+Horror, Sci-Fi: The Thing; The Fly; Nope; M3GAN; 28 Days Later; The Substance
+Sci-Fi, Thriller: Children of Men; Looper; Signs
+Action, Sci-Fi, Thriller: Tenet
+Sci-Fi, Drama: Close Encounters of the Third Kind; Contact; Gattaca; Metropolis
+Sci-Fi, Action: Starship Troopers; Pacific Rim
+Sci-Fi, Horror: Prometheus
+Thriller: The Da Vinci Code; Run Lola Run
+Drama, History: Hidden Figures; The Help; Lincoln
+Drama, War: The Great Escape
+Action, History: Spartacus; Ben-Hur
+Thriller, Adventure: North by Northwest
+Drama, Comedy, War: Dr. Strangelove; Jojo Rabbit
+Comedy, Horror: Young Frankenstein
+Fantasy, Musical: Labyrinth
+Crime, Comedy: In Bruges
+Comedy: Step Brothers; Bridesmaids; Meet the Parents; American Pie; Office Space; Modern Times
+Animation, Drama, War: Grave of the Fireflies
+Animation, Drama: Persepolis
+Western, Adventure: A Fistful of Dollars; Tombstone
