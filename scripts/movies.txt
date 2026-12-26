@@ -1,0 +1,157 @@
+# title | year | quote (optional) | soundtrack search (optional: artist - track)
+Inception|2010|You mustn't be afraid to dream a little bigger, darling.|Hans Zimmer - Time
+The Matrix|1999|There is no spoon.|Rage Against the Machine - Wake Up
+Forrest Gump|1994|Life was like a box of chocolates.|Alan Silvestri - I'm Forrest... Forrest Gump
+The Godfather|1972|I'm gonna make him an offer he can't refuse.|Nino Rota - Main Title The Godfather Waltz
+The Dark Knight|2008|Why so serious?|Hans Zimmer - Why So Serious
+Pulp Fiction|1994|They call it a Royale with cheese.|Dick Dale - Misirlou
+Fight Club|1999|His name was Robert Paulson.|Pixies - Where Is My Mind
+Interstellar|2014|It's not possible. No, it's necessary.|Hans Zimmer - Cornfield Chase
+Titanic|1997|I'm the king of the world!|Celine Dion - My Heart Will Go On
+Jurassic Park|1993|Life, uh, finds a way.|John Williams - Theme from Jurassic Park
+Gladiator|2000|Are you not entertained?|Hans Zimmer - Now We Are Free
+The Shawshank Redemption|1994|Get busy living, or get busy dying.|Thomas Newman - So Was Red
+Back to the Future|1985|Roads? Where we're going, we don't need roads.|Huey Lewis - The Power of Love
+Star Wars|1977|These aren't the droids you're looking for.|John Williams - Main Title Star Wars
+The Empire Strikes Back|1980|No. I am your father.|John Williams - The Imperial March
+The Terminator|1984|I'll be back.|Brad Fiedel - Terminator Theme
+Terminator 2: Judgment Day|1991|Hasta la vista, baby.|
+Alien|1979|I can't lie to you about your chances, but you have my sympathies.|
+Aliens|1986|Get away from her, you bitch!|
+Jaws|1975|You're gonna need a bigger boat.|John Williams - Main Title Theme from Jaws
+Raiders of the Lost Ark|1981|Snakes. Why'd it have to be snakes?|John Williams - Raiders March
+E.T. the Extra-Terrestrial|1982|I'll be right here.|John Williams - Flying Theme E.T.
+The Shining|1980|Here's Johnny!|
+Psycho|1960|A boy's best friend is his mother.|Bernard Herrmann - The Murder Psycho
+Goodfellas|1990|Funny how? Funny like I'm a clown? I amuse you?|
+Scarface|1983|Say hello to my little friend!|Paul Engemann - Push It to the Limit
+Taxi Driver|1976|You talkin' to me?|Bernard Herrmann - Theme from Taxi Driver
+Rocky|1976|Yo, Adrian!|Bill Conti - Gonna Fly Now
+The Silence of the Lambs|1991|I ate his liver with some fava beans and a nice Chianti.|
+Seven|1995|What's in the box?|
+Schindler's List|1993|Whoever saves one life, saves the world entire.|John Williams - Theme from Schindler's List
+Saving Private Ryan|1998|Earn this.|
+The Lord of the Rings: The Fellowship of the Ring|2001|One does not simply walk into Mordor.|Howard Shore - Concerning Hobbits
+The Lord of the Rings: The Two Towers|2002|Po-tay-toes! Boil 'em, mash 'em, stick 'em in a stew.|
+The Lord of the Rings: The Return of the King|2003|My friends, you bow to no one.|
+Harry Potter and the Philosopher's Stone|2001|You're a wizard, Harry.|John Williams - Hedwig's Theme
+Pirates of the Caribbean: The Curse of the Black Pearl|2003|But you have heard of me.|Klaus Badelt - He's a Pirate
+Avatar|2009|I see you.|
+The Avengers|2012|I'm always angry.|Alan Silvestri - The Avengers
+Avengers: Endgame|2019|I love you 3000.|Alan Silvestri - Portals
+Iron Man|2008|I built this in a cave! With a box of scraps!|
+Black Panther|2018|Wakanda forever!|Kendrick Lamar - All the Stars
+Guardians of the Galaxy|2014|I am Groot.|Blue Swede - Hooked on a Feeling
+Spider-Man|2002|With great power comes great responsibility.|
+Deadpool|2016|Did I say that out loud?|
+Joker|2019|I used to think my life was a tragedy, but now I realize it's a comedy.|
+Logan|2017||
+Batman Begins|2005|Why do we fall? So that we can learn to pick ourselves up.|
+The Dark Knight Rises|2012|When Gotham is ashes, you have my permission to die.|
+Mad Max: Fury Road|2015|Oh, what a day! What a lovely day!|Junkie XL - Brothers in Arms
+Blade Runner|1982|All those moments will be lost in time, like tears in rain.|Vangelis - End Titles Blade Runner
+Blade Runner 2049|2017||
+Dune|2021|Fear is the mind-killer.|
+Oppenheimer|2023|Now I am become Death, the destroyer of worlds.|Ludwig Göransson - Can You Hear The Music
+Barbie|2023||Billie Eilish - What Was I Made For
+Top Gun|1986|I feel the need, the need for speed!|Kenny Loggins - Danger Zone
+Top Gun: Maverick|2022||Lady Gaga - Hold My Hand
+Die Hard|1988|Now I have a machine gun. Ho-ho-ho.|
+Predator|1987|If it bleeds, we can kill it.|
+RoboCop|1987|I'd buy that for a dollar!|
+Ghostbusters|1984|We came, we saw, we kicked its ass!|Ray Parker Jr. - Ghostbusters
+Dirty Dancing|1987|Nobody puts Baby in a corner.|Bill Medley - The Time of My Life
+Grease|1978||John Travolta - You're the One That I Want
+Saturday Night Fever|1977||Bee Gees - Stayin' Alive
+The Breakfast Club|1985||Simple Minds - Don't You Forget About Me
+Ferris Bueller's Day Off|1986|Life moves pretty fast.|Yello - Oh Yeah
+Pretty Woman|1990|Big mistake. Big. Huge!|Roy Orbison - Oh, Pretty Woman
+Home Alone|1990|Keep the change, ya filthy animal.|John Williams - Somewhere in My Memory
+The Princess Bride|1987|My name is Inigo Montoya. You killed my father. Prepare to die.|
+Groundhog Day|1993|Don't drive angry!|
+Reservoir Dogs|1992|Why am I Mr. Pink?|Stealers Wheel - Stuck in the Middle With You
+Kill Bill: Volume 1|2003||Nancy Sinatra - Bang Bang
+Inglourious Basterds|2009|That's a bingo!|
+Django Unchained|2012|The D is silent.|
+Once Upon a Time in Hollywood|2019||
+The Big Lebowski|1998|That rug really tied the room together.|
+Fargo|1996||
+No Country for Old Men|2007|What's the most you ever lost on a coin toss?|
+There Will Be Blood|2007|I drink your milkshake!|
+The Departed|2006|I'm the guy who does his job. You must be the other guy.|Dropkick Murphys - I'm Shipping Up to Boston
+The Wolf of Wall Street|2013|Sell me this pen.|
+Shutter Island|2010|Which would be worse: to live as a monster, or to die as a good man?|
+Catch Me If You Can|2002||John Williams - Catch Me If You Can
+Cast Away|2000|Wilson! I'm sorry!|
+The Green Mile|1999|I'm tired, boss.|
+The Truman Show|1998|In case I don't see ya: good afternoon, good evening, and good night!|
+The Mask|1994|Somebody stop me!|
+Dumb and Dumber|1994|So you're telling me there's a chance.|
+American Beauty|1999||Thomas Newman - Any Other Name
+American Psycho|2000|I have to return some videotapes.|Huey Lewis - Hip to Be Square
+The Sixth Sense|1999|I see dead people.|
+The Prestige|2006|Are you watching closely?|
+Memento|2000||
+Donnie Darko|2001|Why are you wearing that stupid man suit?|Gary Jules - Mad World
+Requiem for a Dream|2000||Clint Mansell - Lux Aeterna
+Trainspotting|1996|Choose life.|Underworld - Born Slippy
+The Usual Suspects|1995|The greatest trick the Devil ever pulled was convincing the world he didn't exist.|
+Heat|1995||
+Léon: The Professional|1994||Sting - Shape of My Heart
+The Fifth Element|1997|Multipass!|
+Amélie|2001||Yann Tiersen - Comptine d'un autre été
+Intouchables|2011||Ludovico Einaudi - Fly
+Parasite|2019||
+Oldboy|2003|Laugh, and the world laughs with you. Weep, and you weep alone.|
+City of God|2002||
+Pan's Labyrinth|2006||
+Life Is Beautiful|1997|Buongiorno, Principessa!|
+Cinema Paradiso|1988||Ennio Morricone - Cinema Paradiso
+The Good, the Bad and the Ugly|1966|When you have to shoot, shoot. Don't talk.|Ennio Morricone - The Good, the Bad and the Ugly
+2001: A Space Odyssey|1968|I'm sorry, Dave. I'm afraid I can't do that.|
+A Clockwork Orange|1971||
+Apocalypse Now|1979|I love the smell of napalm in the morning.|The Doors - The End
+Full Metal Jacket|1987||Nancy Sinatra - These Boots Are Made for Walkin'
+Casablanca|1942|Here's looking at you, kid.|
+Gone with the Wind|1939|Frankly, my dear, I don't give a damn.|
+The Wizard of Oz|1939|Toto, I've a feeling we're not in Kansas anymore.|Judy Garland - Over the Rainbow
+Singin' in the Rain|1952||
+Breakfast at Tiffany's|1961||Audrey Hepburn - Moon River
+The Sound of Music|1965||Julie Andrews - My Favorite Things
+Mary Poppins|1964||Julie Andrews - A Spoonful of Sugar
+La La Land|2016||Ryan Gosling - City of Stars
+Whiplash|2014|Not quite my tempo.|Hank Levy - Whiplash
+Black Swan|2010|I was perfect.|
+The Social Network|2010|A million dollars isn't cool. You know what's cool? A billion dollars.|Trent Reznor - Hand Covers Bruise
+The Grand Budapest Hotel|2014||
+Get Out|2017|I would have voted for Obama for a third term if I could.|
+It|2017|We all float down here.|
+Scream|1996|What's your favorite scary movie?|
+The Exorcist|1973|The power of Christ compels you!|Mike Oldfield - Tubular Bells
+Halloween|1978||John Carpenter - Halloween Theme
+Twilight|2008|You better hold on tight, spider monkey.|
+The Hunger Games|2012|I volunteer as tribute!|
+The Devil Wears Prada|2006|Florals? For spring? Groundbreaking.|KT Tunstall - Suddenly I See
+Mean Girls|2004|On Wednesdays we wear pink.|
+Legally Blonde|2001|What, like it's hard?|Hoku - Perfect Day
+Shrek|2001|Ogres are like onions.|Smash Mouth - All Star
+Toy Story|1995|To infinity and beyond!|Randy Newman - You've Got a Friend in Me
+Finding Nemo|2003|Just keep swimming.|
+The Lion King|1994|Remember who you are.|Elton John - Can You Feel the Love Tonight
+Frozen|2013|Some people are worth melting for.|Idina Menzel - Let It Go
+Up|2009|I have just met you, and I love you.|Michael Giacchino - Married Life
+WALL-E|2008||
+Ratatouille|2007|Anyone can cook.|
+The Incredibles|2004|No capes!|Michael Giacchino - The Incredits
+Monsters, Inc.|2001|Put that thing back where it came from, or so help me!|
+Coco|2017||Benjamin Bratt - Remember Me
+Spirited Away|2001||Joe Hisaishi - One Summer's Day
+Everything Everywhere All at Once|2022||
+8 Mile|2002||Eminem - Lose Yourself
+Bohemian Rhapsody|2018||Queen - Radio Ga Ga
+Men in Black|1997|I make this look good.|Will Smith - Men in Black
+Armageddon|1998||Aerosmith - I Don't Want to Miss a Thing
+Skyfall|2012|A gun and a radio. Not exactly Christmas, is it?|Adele - Skyfall
+Mission: Impossible|1996|Red light! Green light!|
+John Wick|2014|Yeah, I'm thinking I'm back.|
+Gravity|2013||

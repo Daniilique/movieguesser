@@ -1,0 +1,47 @@
+Action, Sci-Fi: The Matrix; The Terminator; Terminator 2: Judgment Day; Predator; RoboCop; Mad Max: Fury Road; Iron Man; The Avengers; Avengers: Endgame; Black Panther; Aliens; Armageddon; The Fifth Element
+Action, Sci-Fi, Comedy: Guardians of the Galaxy; Men in Black
+Action, Sci-Fi, Thriller: Inception
+Action, Sci-Fi, Drama: Logan
+Sci-Fi, Drama: Interstellar; Blade Runner 2049; Donnie Darko
+Sci-Fi, Thriller: Blade Runner; Gravity
+Sci-Fi, Adventure: Star Wars; The Empire Strikes Back; Avatar; Dune; Jurassic Park; 2001: A Space Odyssey
+Sci-Fi, Comedy, Adventure: Back to the Future; Everything Everywhere All at Once
+Sci-Fi, Family: E.T. the Extra-Terrestrial
+Horror, Sci-Fi: Alien
+Horror: The Shining; It; The Exorcist; Halloween
+Horror, Thriller: Psycho; Scream; Get Out
+Thriller, Adventure: Jaws
+Crime, Thriller: Pulp Fiction; Reservoir Dogs; Seven; The Silence of the Lambs; No Country for Old Men; The Departed; The Usual Suspects; Heat; Léon: The Professional; Fargo; Memento; Joker
+Crime, Drama: The Godfather; Goodfellas; Scarface; Taxi Driver; City of God; The Green Mile; Trainspotting; The Shawshank Redemption; A Clockwork Orange
+Crime, Comedy: The Wolf of Wall Street; The Big Lebowski; Catch Me If You Can
+Crime, Horror: American Psycho
+Action, Crime: The Dark Knight; Batman Begins; The Dark Knight Rises; Kill Bill: Volume 1; John Wick
+Action, Thriller: Die Hard; Skyfall; Mission: Impossible; Oldboy
+Action, Drama: Top Gun; Top Gun: Maverick; Gladiator
+Action, Adventure: Raiders of the Lost Ark; Spider-Man
+Action, Comedy: Deadpool
+Drama: Fight Club; There Will Be Blood; American Beauty; Requiem for a Dream; Cinema Paradiso; Rocky; The Social Network; Whiplash; Cast Away
+Drama, Romance: Forrest Gump; Titanic; Casablanca; Gone with the Wind; Dirty Dancing
+Drama, Music: Saturday Night Fever; 8 Mile; Bohemian Rhapsody
+Drama, History: Schindler's List; Oppenheimer
+Drama, Thriller: Black Swan; Shutter Island; The Sixth Sense; The Prestige; Parasite
+Drama, Comedy: The Breakfast Club; The Truman Show; Intouchables; Once Upon a Time in Hollywood; The Grand Budapest Hotel; The Devil Wears Prada
+Drama, Comedy, War: Life Is Beautiful
+War, Drama: Saving Private Ryan; Apocalypse Now; Full Metal Jacket; Inglourious Basterds
+Fantasy, Adventure: The Lord of the Rings: The Fellowship of the Ring; The Lord of the Rings: The Two Towers; The Lord of the Rings: The Return of the King; Harry Potter and the Philosopher's Stone; Pirates of the Caribbean: The Curse of the Black Pearl
+Fantasy, Drama: Pan's Labyrinth
+Fantasy, Romance: Twilight
+Fantasy, Musical: The Wizard of Oz; Mary Poppins
+Fantasy, Comedy: Ghostbusters; Barbie; The Mask; Groundhog Day
+Fantasy, Comedy, Romance: The Princess Bride
+Comedy: Ferris Bueller's Day Off; Dumb and Dumber; Mean Girls; Legally Blonde
+Comedy, Family: Home Alone
+Comedy, Romance: Pretty Woman; Amélie; Breakfast at Tiffany's
+Musical, Romance: Grease; Singin' in the Rain; La La Land; The Sound of Music
+Western, Drama: Django Unchained
+Western, Adventure: The Good, the Bad and the Ugly
+Sci-Fi, Adventure, Action: The Hunger Games
+Animation, Comedy, Family: Shrek; Toy Story; Ratatouille; Monsters, Inc.
+Animation, Adventure, Family: Finding Nemo; The Lion King; Up; WALL-E; The Incredibles
+Animation, Musical, Family: Frozen; Coco
+Animation, Fantasy, Family: Spirited Away
