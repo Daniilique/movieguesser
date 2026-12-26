@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { GAME_MAX, Game, MODES, Mode, Movie, POINTS, ROUNDS, byId, dailyRounds, fold, gameScore, load, longTitle, randomRounds, shareText, takeGuess, titleHint, update } from './game'
 import { GuessInput } from './GuessInput'
 import { Reels } from './Reels'
+import { Static } from './Static'
 
 const fmt = (n: number) => n.toLocaleString('en-US')
 const CLUES: Record<Mode, string[]> = {
@@ -79,9 +80,10 @@ function Stage({ mode, film, clues }: { mode: Mode; film: Movie; clues: number }
   )
   if (mode === 'quote') return (
     <div className="stage line">
-      <blockquote>{film.quote}</blockquote>
-      {clues >= 1 && <p>{film.year}, {film.genres.join(', ')}</p>}
-      {clues >= 2 && <p>With {(film.portraits?.slice(-2).map(p => p.name) ?? film.cast.slice(0, 2)).join(' and ')}</p>}
+      <Static />
+      <blockquote><span>{film.quote}</span></blockquote>
+      {clues >= 1 && <p><span>{film.year}, {film.genres.join(', ')}</span></p>}
+      {clues >= 2 && <p><span>With {(film.portraits?.slice(-2).map(p => p.name) ?? film.cast.slice(0, 2)).join(' and ')}</span></p>}
     </div>
   )
   return (
