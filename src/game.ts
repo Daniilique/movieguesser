@@ -146,11 +146,11 @@ export function update(key: string, change: (d: Day) => void) {
   if (key === dayKey()) day.onDay = true
   try { localStorage.setItem(KEY, JSON.stringify(save)) } catch { /* private mode: the game still works, it just isn't remembered */ }
 }
-/** A wrong guess opens the next clue; with every clue open it ends the round. */
-export function takeGuess(game: Game, film: Movie, guess: Movie): Game {
-  const right = guess.id === film.id, points = POINTS[film.level], wrong = [...(game.wrong ?? []), ...(right ? [] : [guess.id])]
-  if (!right && game.clues < points.length - 1) return { ...game, clues: game.clues + 1, wrong }
-  return { rounds: [...game.rounds, { id: film.id, guess: guess.id, clues: game.clues, score: right ? points[game.clues] : 0, wrong }], clues: 0, wrong: [] }
+/** A wrong guess opens the next clue; with every clue open it ends the round. A null guess gives up. */
+export function takeGuess(game: Game, film: Movie, guess: Movie | null): Game {
+  const right = guess?.id === film.id, points = POINTS[film.level], wrong = [...(game.wrong ?? []), ...(right || !guess ? [] : [guess.id])]
+  if (guess && !right && game.clues < points.length - 1) return { ...game, clues: game.clues + 1, wrong }
+  return { rounds: [...game.rounds, { id: film.id, guess: guess?.id ?? null, clues: game.clues, score: right ? points[game.clues] : 0, wrong }], clues: 0, wrong: [] }
 }
 export const gameScore = (g?: Game) => g?.rounds.reduce((s, r) => s + r.score, 0) ?? 0
 export const dayScore = (d?: Day) => d ? MODES.reduce((s, m) => s + gameScore(d.games[m.id]), 0) : 0

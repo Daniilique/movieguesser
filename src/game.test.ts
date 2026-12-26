@@ -84,6 +84,9 @@ describe('guessing', () => {
     game = g.takeGuess(game, film, miss[3])
     expect(game).toMatchObject({ clues: 0, wrong: [], rounds: [{ score: 0, clues: 3, wrong: miss.map(m => m.id) }] })
   })
+  it('gives up on a null guess', () => {
+    expect(g.takeGuess({ rounds: [], clues: 3, wrong: [miss[0].id] }, film, null)).toMatchObject({ clues: 0, rounds: [{ guess: null, score: 0, wrong: [miss[0].id] }] })
+  })
   it('scores a right guess by clues open', () => {
     const points = g.POINTS[film.level]
     expect(g.takeGuess({ rounds: [], clues: 0 }, film, film).rounds[0].score).toBe(points[0])

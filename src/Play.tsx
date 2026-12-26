@@ -22,7 +22,7 @@ export function Play({ mode, day }: { mode: Mode; day: string | null }) {
 
   const save = (g: Game) => { setGame(g); if (day) update(day, d => { d.games[mode] = g }) }
   const n = reviewing ? game.rounds.length - 1 : game.rounds.length
-  const guess = (m: Movie) => {
+  const guess = (m: Movie | null) => {
     const after = takeGuess(game, films[n], m)
     save(after)
     setReviewing(after.rounds.length > game.rounds.length)
@@ -44,7 +44,7 @@ export function Play({ mode, day }: { mode: Mode; day: string | null }) {
       <Stage key={film.id} mode={mode} film={film} clues={clues} />
       {done ? (
         <div className="reveal" role="status">
-          <p className={done.score ? 'verdict won' : 'verdict lost'}>{done.score ? `Correct, +${fmt(done.score)}` : done.guess ? `Not ${byId.get(done.guess)?.title}` : 'Skipped'}</p>
+          <p className={done.score ? 'verdict won' : 'verdict lost'}>{done.score ? `Correct, +${fmt(done.score)}` : done.guess ? `Not ${byId.get(done.guess)?.title}` : 'You gave up'}</p>
           <h2>{longTitle(film)}</h2>
           <p>{film.directors.join(', ')}. {film.genres.join(', ')}.</p>
           {mode === 'soundtrack' && film.track && <p>{film.track.name}, {film.track.artist}. <a href={film.track.link} target="_blank" rel="noreferrer">Listen on Apple Music</a></p>}
@@ -53,13 +53,13 @@ export function Play({ mode, day }: { mode: Mode; day: string | null }) {
       ) : (
         <>
           {clues === 3 && <p className="letters" aria-label={`Title letters: ${titleHint(film.title)}`}>{titleHint(film.title)}</p>}
-          <GuessInput key={film.id} onGuess={guess} exclude={wrong} />
+          <GuessInput key={film.id} onGuess={guess} onEmpty={clues === 3 ? () => guess(null) : undefined} exclude={wrong} />
           <p className="missed" role="status">{wrong.length > 0 && <>Not {titles(wrong)}</>}</p>
           <div className="clues">
             <button className="clue" disabled={clues >= 3} onClick={() => save({ ...game, clues: clues + 1 })}>
               {clues < 3 ? <>Open a clue: <b>{CLUES[mode][clues]}</b></> : 'All clues open'}
             </button>
-            <p>Worth <strong>{fmt(POINTS[film.level][clues])}</strong>{clues < 3 ? <> now, {fmt(POINTS[film.level][clues + 1])} after a clue or a wrong guess</> : '. This is your last guess'}</p>
+            <p>Worth <strong>{fmt(POINTS[film.level][clues])}</strong>{clues < 3 ? <> now, {fmt(POINTS[film.level][clues + 1])} after a clue or a wrong guess</> : '. Last guess, or leave the box empty to give up'}</p>
           </div>
         </>
       )}
@@ -80,7 +80,7 @@ function Stage({ mode, film, clues }: { mode: Mode; film: Movie; clues: number }
     <div className="stage line">
       <blockquote>{film.quote}</blockquote>
       {clues >= 1 && <p>{film.year}, {film.genres.join(', ')}</p>}
-      {clues >= 2 && <p>With {film.cast.slice(0, 2).join(' and ')}</p>}
+      {clues >= 2 && <p>With {(film.portraits?.slice(-2).map(p => p.name) ?? film.cast.slice(0, 2)).join(' and ')}</p>}
     </div>
   )
   return (
@@ -150,7 +150,7 @@ function Result({ mode, day, game, onAgain }: { mode: Mode; day: string | null; 
           const m = byId.get(r.id)
           return m && (
             <li key={r.id}>
-              <span><b>{longTitle(m)}</b>{!r.score && <small>{r.guess ? `You said ${titles(r.wrong ?? [r.guess])}` : 'Skipped'}</small>}
+              <span><b>{longTitle(m)}</b>{!r.score && <small>{r.guess ? `You said ${titles(r.wrong ?? [r.guess])}` : r.wrong?.length ? `You said ${titles(r.wrong)}, then gave up` : 'You gave up'}</small>}
                 {mode === 'cast' && <small>Photos: {m.portraits!.map((p, k) => <span key={k}>{k > 0 && ', '}<a target="_blank" rel="noreferrer" href={p.page}>{p.name}</a></span>)}</small>}
               </span>
               <strong className={r.score ? 'won' : 'lost'}>{fmt(r.score)}</strong>
