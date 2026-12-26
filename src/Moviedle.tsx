@@ -18,11 +18,13 @@ export function Moviedle({ day }: { day: string | null }) {
   return (
     <section className="play dle">
       <div className="bar"><h1>Moviedle</h1><p>{n} {n === 1 ? 'guess' : 'guesses'}</p></div>
+      {!over && <p className="intro">Guess any film. Each guess shows what it shares with the answer. Arrows point towards the right year and length.</p>}
+      <div className="deck">
       {over ? (
-        <div className="reveal" role="status">
+        <div className="reveal"><div role="status">
           <p className={won ? 'verdict won' : 'verdict lost'}>{won ? `Found in ${n} ${n === 1 ? 'guess' : 'guesses'}` : 'The film was'}</p>
           <h2>{longTitle(film)}</h2>
-          <p>{film.directors.join(', ')}. With {film.cast.slice(0, 3).join(', ')}.</p>
+          <p>{film.directors.join(', ')}. With {film.cast.slice(0, 3).join(', ')}.</p></div>
           <div className="actions">
             {day ? <a className="primary" href="#/unlimited/moviedle">Play another</a>
               : <button className="primary" onClick={() => { setFilm(randomMovie()); setState({ guesses: [] }); setCopied('') }}>Play another</button>}
@@ -31,7 +33,6 @@ export function Moviedle({ day }: { day: string | null }) {
         </div>
       ) : (
         <>
-          <p className="intro">Guess any film. Each guess shows what it shares with the answer. Arrows point towards the right year and length.</p>
           <GuessInput onGuess={m => save({ ...state, guesses: [...state.guesses, m.id] })} exclude={state.guesses} />
           <div className="hints">
             <Hint label="Quote or genre" at={5} n={n}>{film.quote ? `“${film.quote}”` : film.genres.join(', ')}</Hint>
@@ -40,6 +41,7 @@ export function Moviedle({ day }: { day: string | null }) {
           </div>
         </>
       )}
+      </div>
       <ol className="guesses">
         {[...guesses].reverse().map(g => (
           <li key={g.id}>

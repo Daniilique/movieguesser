@@ -1,14 +1,14 @@
 import { useEffect, useRef } from 'react'
 
-const W = 480, H = 240, FRAME_MS = 70
+const FRAME_MS = 70
 
 /** Untuned-TV noise filling its parent. One still frame for people who ask for less motion. */
-export function Static() {
+export function Static({ w = 480, h = 240 }: { w?: number; h?: number }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const ctx = canvas.current?.getContext('2d')
     if (!ctx) return
-    const image = ctx.createImageData(W, H), px = new Uint32Array(image.data.buffer)
+    const image = ctx.createImageData(w, h), px = new Uint32Array(image.data.buffer)
     const draw = () => {
       for (let i = 0; i < px.length; i++) { const v = Math.random() * 256 | 0; px[i] = 0xff000000 | v << 16 | v << 8 | v }
       ctx.putImageData(image, 0, 0)
@@ -21,6 +21,6 @@ export function Static() {
     sync()
     still.addEventListener('change', sync)
     return () => { cancelAnimationFrame(raf); still.removeEventListener('change', sync) }
-  }, [])
-  return <canvas ref={canvas} className="static" width={W} height={H} aria-hidden="true" />
+  }, [w, h])
+  return <canvas ref={canvas} className="static" width={w} height={h} aria-hidden="true" />
 }

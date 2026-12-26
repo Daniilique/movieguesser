@@ -38,34 +38,48 @@ export function Play({ mode, day }: { mode: Mode; day: string | null }) {
     <section className={`play ${mode}`}>
       <div className="bar">
         <h1>{info.name}</h1>
-        <div className="level" role="img" aria-label={`Film ${n + 1} of ${ROUNDS}, ${film.level}`}>
-          <Reels done={game.rounds.length} total={ROUNDS} /><span>Film {n + 1} of {ROUNDS}, {film.level}</span>
-        </div>
-        <p><strong>{fmt(gameScore(game))}</strong> / {fmt(GAME_MAX)}</p>
+        <p><strong>{fmt(gameScore(game))}</strong> of {fmt(GAME_MAX)}</p>
       </div>
       <Stage key={film.id} mode={mode} film={film} clues={clues} />
-      {done ? (
-        <div className="reveal" role="status">
-          <p className={done.score ? 'verdict won' : 'verdict lost'}>{done.score ? `Correct, +${fmt(done.score)}` : done.guess ? `Not ${byId.get(done.guess)?.title}` : 'You gave up'}</p>
-          <h2>{longTitle(film)}</h2>
-          <p>{film.directors.join(', ')}. {film.genres.join(', ')}.</p>
-          {mode === 'soundtrack' && film.track && <p>{film.track.name}, {film.track.artist}. <a href={film.track.link} target="_blank" rel="noreferrer">Listen on Apple Music</a></p>}
-          <button ref={next} className="primary" onClick={() => setReviewing(false)}>{n + 1 === ROUNDS ? 'See result' : 'Next film'}</button>
-        </div>
-      ) : (
-        <>
-          {clues === 3 && <p className="letters" aria-label={`Title letters: ${titleHint(film.title)}`}>{titleHint(film.title)}</p>}
-          <GuessInput key={film.id} onGuess={guess} onEmpty={clues === 3 ? () => guess(null) : undefined} exclude={wrong} />
-          <p className="missed" role="status">{wrong.length > 0 && <>Not {titles(wrong)}</>}</p>
-          <div className="clues">
-            <button className="clue" disabled={clues >= 3} onClick={() => save({ ...game, clues: clues + 1 })}>
-              {clues < 3 ? <>Open a clue: <b>{CLUES[mode][clues]}</b></> : 'All clues open'}
-            </button>
-            <p>Worth <strong>{fmt(POINTS[film.level][clues])}</strong>{clues < 3 ? <> now, {fmt(POINTS[film.level][clues + 1])} after a clue or a wrong guess</> : '. Last guess, or leave the box empty to give up'}</p>
+      <div className="deck">
+        <div className="status">
+          <div className="level" role="img" aria-label={`Film ${n + 1} of ${ROUNDS}, ${film.level}`}>
+            <Reels done={game.rounds.length} total={ROUNDS} /><span>Film {n + 1} of {ROUNDS}, {film.level}</span>
           </div>
-        </>
-      )}
+          {!done && <Worth points={POINTS[film.level]} clues={clues} />}
+        </div>
+        {done ? (
+          <div className="reveal">
+            <div role="status">
+              <p className={done.score ? 'verdict won' : 'verdict lost'}>{done.score ? `Correct, +${fmt(done.score)}` : done.guess ? `Not ${byId.get(done.guess)?.title}` : 'You gave up'}</p>
+              <h2>{longTitle(film)}</h2>
+              <p>{film.directors.join(', ')}. {film.genres.join(', ')}.</p>
+              {mode === 'soundtrack' && film.track && <p>{film.track.name}, {film.track.artist}. <a href={film.track.link} target="_blank" rel="noreferrer">Listen on Apple Music</a></p>}
+            </div>
+            <button ref={next} className="primary" onClick={() => setReviewing(false)}>{n + 1 === ROUNDS ? 'See result' : 'Next film'}</button>
+          </div>
+        ) : (
+          <>
+            {clues === 3 && <p className="letters" aria-label={`Title letters: ${titleHint(film.title)}`}>{titleHint(film.title)}</p>}
+            <GuessInput key={film.id} onGuess={guess} onEmpty={clues === 3 ? () => guess(null) : undefined} exclude={wrong} />
+            <div className="clues">
+              {clues < 3 && <button className="clue" onClick={() => save({ ...game, clues: clues + 1 })}>Open a clue: <b>{CLUES[mode][clues]}</b></button>}
+              <p>{clues < 3 ? 'A wrong guess opens it too.' : 'Last guess. Leave the box empty to give up.'}</p>
+              <p className="missed" role="status">{wrong.length > 0 && <>Not {titles(wrong)}</>}</p>
+            </div>
+          </>
+        )}
+      </div>
     </section>
+  )
+}
+
+/** What this film is still worth: one step down for every clue opened. */
+function Worth({ points, clues }: { points: number[]; clues: number }) {
+  return (
+    <div className="worth" role="img" aria-label={`Worth ${fmt(points[clues])} now${clues < 3 ? `, ${fmt(points[clues + 1])} after a clue or a wrong guess` : ''}`}>
+      Worth {points.map((p, i) => <span key={i} className={i < clues ? 'gone' : i === clues ? 'now' : ''}>{fmt(p)}</span>)}
+    </div>
   )
 }
 
@@ -90,7 +104,7 @@ function Stage({ mode, film, clues }: { mode: Mode; film: Movie; clues: number }
     <ul className="stage faces">
       {film.portraits!.map((p, i) => (
         <li key={p.name}>
-          {i < 2 || clues >= 1 ? <Face src={p.img} alt={clues >= 2 ? p.name : `Actor ${i + 1}`} /> : <div className="blank">?</div>}
+          {i < 2 || clues >= 1 ? <Face src={p.img} alt={clues >= 2 ? p.name : `Actor ${i + 1}`} /> : <div className="blank"><Static w={120} h={150} /></div>}
           {clues >= 2 && <span>{p.name}</span>}
         </li>
       ))}
@@ -146,8 +160,10 @@ function Result({ mode, day, game, onAgain }: { mode: Mode; day: string | null; 
   const share = () => navigator.clipboard.writeText(shareText(info.name, day, game.rounds)).then(() => setCopied('Copied'), () => setCopied('Copy failed'))
   return (
     <section className="result">
+      <p className="big">{fmt(gameScore(game))}<small> of {fmt(GAME_MAX)}</small></p>
+      <div className="cassette">
+        <div className="sticker">
       <h1>{info.name}</h1>
-      <p className="big">{fmt(gameScore(game))}<small> / {fmt(GAME_MAX)}</small></p>
       <ol>
         {game.rounds.map(r => {
           const m = byId.get(r.id)
@@ -161,6 +177,9 @@ function Result({ mode, day, game, onAgain }: { mode: Mode; day: string | null; 
           )
         })}
       </ol>
+        </div>
+        <Reels done={1} total={1} />
+      </div>
       <div className="actions">
         {day ? (nextMode ? <a className="primary" href={`#/play/${nextMode.id}${suffix}`}>Next: {nextMode.name}</a> : <a className="primary" href={`#/play/moviedle${suffix}`}>Next: Moviedle</a>)
           : <button className="primary" onClick={onAgain}>Three more</button>}
