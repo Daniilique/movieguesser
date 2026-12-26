@@ -21,7 +21,7 @@ export function Play({ mode, day }: { mode: Mode; day: string | null }) {
   const save = (g: Game) => { setGame(g); if (day) update(day, d => { d.games[mode] = g }) }
   const n = reviewing ? game.rounds.length - 1 : game.rounds.length
   const guess = (m: Movie | null) => {
-    const film = films[n], score = m?.id === film.id ? POINTS[game.clues] : 0
+    const film = films[n], score = m?.id === film.id ? POINTS[film.level][game.clues] : 0
     save({ rounds: [...game.rounds, { id: film.id, guess: m?.id ?? null, clues: game.clues, score }], clues: 0 })
     setReviewing(true)
   }
@@ -34,9 +34,9 @@ export function Play({ mode, day }: { mode: Mode; day: string | null }) {
     <section className="play">
       <div className="bar">
         <h1>{info.name}</h1>
-        <ol className="pips" aria-label={`Round ${n + 1} of ${ROUNDS}`}>
+        <div className="level"><ol className="pips" aria-label={`Round ${n + 1} of ${ROUNDS}`}>
           {films.map((_, i) => <li key={i} className={game.rounds[i] ? (game.rounds[i].score ? 'won' : 'lost') : i === n ? 'now' : ''} />)}
-        </ol>
+        </ol><span>{film.level}</span></div>
         <p><strong>{fmt(gameScore(game))}</strong> / {fmt(GAME_MAX)}</p>
       </div>
       <Stage key={film.id} mode={mode} film={film} clues={clues} />
@@ -56,7 +56,7 @@ export function Play({ mode, day }: { mode: Mode; day: string | null }) {
             <button className="clue" disabled={clues >= 3} onClick={() => save({ ...game, clues: clues + 1 })}>
               {clues < 3 ? <>Open a clue: <b>{CLUES[mode][clues]}</b></> : 'All clues open'}
             </button>
-            <p>Worth <strong>{fmt(POINTS[clues])}</strong>{clues < 3 && <> now, {fmt(POINTS[clues + 1])} after the clue</>}</p>
+            <p>Worth <strong>{fmt(POINTS[film.level][clues])}</strong>{clues < 3 && <> now, {fmt(POINTS[film.level][clues + 1])} after the clue</>}</p>
           </div>
         </>
       )}
@@ -157,7 +157,7 @@ function Result({ mode, day, game, onAgain }: { mode: Mode; day: string | null; 
       </ol>
       <div className="actions">
         {day ? (nextMode ? <a className="primary" href={`#/play/${nextMode.id}${suffix}`}>Next: {nextMode.name}</a> : <a className="primary" href={`#/play/moviedle${suffix}`}>Next: Moviedle</a>)
-          : <button className="primary" onClick={onAgain}>Five more</button>}
+          : <button className="primary" onClick={onAgain}>Three more</button>}
         <button className="quiet" onClick={share}>{copied || 'Copy result'}</button>
         <a className="quiet" href={suffix ? `#/day/${day}` : '#/'}>All games</a>
       </div>

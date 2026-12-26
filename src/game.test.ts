@@ -28,7 +28,8 @@ describe('daily picks', () => {
   it('are stable and distinct within a day, for years ahead', () => {
     for (const { id } of g.MODES) for (let i = 0; i < 900; i++) {
       const r = g.dailyRounds(id, g.addDays(g.FIRST_DAY, i))
-      expect(new Set(r.map(m => m.id)).size).toBe(5)
+      expect(new Set(r.map(m => m.id)).size).toBe(3)
+      expect(r.map(m => m.level)).toEqual(['easy', 'medium', 'hard'])
     }
     expect(g.dailyRounds('quote', '2026-12-26')).toEqual(g.dailyRounds('quote', '2026-12-26'))
     expect(g.dailyRounds('quote', '2026-12-26')).not.toEqual(g.dailyRounds('quote', '2026-12-27'))
@@ -37,12 +38,12 @@ describe('daily picks', () => {
     for (let i = 0; i < 900; i++) {
       const key = g.addDays(g.FIRST_DAY, i)
       const ids = [...g.MODES.flatMap(m => g.dailyRounds(m.id, key)), g.dailyMoviedle(key)].map(m => m.id)
-      expect(new Set(ids).size, key).toBe(21)
+      expect(new Set(ids).size, key).toBe(13)
     }
   })
   it('do not repeat a film until the deck is used up', () => {
-    const seen = Array.from({ length: 16 }, (_, i) => g.dailyRounds('soundtrack', g.addDays(g.FIRST_DAY, i))).flat().map(m => m.id)
-    expect(new Set(seen).size).toBe(80)
+    const seen = Array.from({ length: 15 }, (_, i) => g.dailyRounds('soundtrack', g.addDays(g.FIRST_DAY, i))).flat().map(m => m.id)
+    expect(new Set(seen).size).toBe(45)
   })
   it('rejects bad or future dates', () => {
     expect(g.isPlayable('2026-12-26', '2026-12-26')).toBe(true)
@@ -78,6 +79,6 @@ describe('progress', () => {
     expect(g.stats({ '2026-12-20': d, '2026-12-21': d, '2026-12-22': d, '2026-12-25': d, '2026-12-23': { games: {} } }, '2026-12-26')).toMatchObject({ current: 1, best: 3, played: 4 })
     expect(g.stats({ '2026-12-20': d }, '2026-12-26').current).toBe(0)
   })
-  it('survives corrupt storage', () => { mem['movieguessr:v1'] = '{oops'; expect(g.load()).toEqual({}) })
+  it('survives corrupt storage', () => { mem['movieguessr:v2'] = '{oops'; expect(g.load()).toEqual({}) })
   it('adds up to 100,000', () => expect(g.DAY_MAX).toBe(100000))
 })

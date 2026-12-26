@@ -59,6 +59,8 @@ aside p { color: var(--mist); }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
 .bar h1 { font-size: 34px; text-transform: uppercase; }
 .bar p { font-variant-numeric: tabular-nums; }
+.level { display: flex; align-items: center; gap: 12px; }
+.level span { text-transform: capitalize; font-weight: 600; }
 .pips { display: flex; gap: 7px; }
 .pips li { width: 14px; height: 14px; border-radius: 50%; background: var(--rail); }
 .pips .now { background: var(--card); }

@@ -13,8 +13,9 @@ There is no server. Progress is kept in the browser, and everyone gets the same 
 
 1. Add a line to `scripts/movies.txt`: `title|year|quote|artist - track` (the last two can be empty).
 2. Add the title to a genre line in `scripts/genres.txt`.
-3. For Screenshot, add three image URLs to `scripts/frames.json` under the film's IMDb id, hardest first. Check them by eye: trailers contain title cards.
-4. Run `npm run data`. Responses are cached in `.cache/`; delete it to refresh everything.
+3. If it's easy or hard, add it to `scripts/levels.txt`. Each daily game deals one easy, one medium and one hard film.
+4. For Screenshot, add three image URLs to `scripts/frames.json` under the film's IMDb id, hardest first. Check them by eye: trailers contain title cards.
+5. Run `npm run data`. Responses are cached in `.cache/`; delete it to refresh everything.
 
 Changing the list reshuffles the daily films, including past days.
 

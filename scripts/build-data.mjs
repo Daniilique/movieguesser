@@ -104,6 +104,14 @@ for (const c of chunk(uniq(Object.values(people).filter(p => p.img).map(p => fil
 }
 
 // 4. Trailers and genres, 5. song previews
+const levels = {}
+for (const l of fs.readFileSync('scripts/levels.txt', 'utf8').split('\n').filter(l => l && !l.startsWith('#'))) {
+  const i = l.indexOf(': ')
+  for (const t of l.slice(i + 2).split('; ')) {
+    if (!movies.some(m => m.title === t.trim())) console.warn('levels.txt: unknown film', t)
+    levels[t.trim()] = l.slice(0, i)
+  }
+}
 const genres = {}
 for (const l of fs.readFileSync('scripts/genres.txt', 'utf8').split('\n').filter(Boolean)) {
   const i = l.indexOf(': ')
@@ -133,7 +141,7 @@ for (const m of found) {
     console.log('song', m.title, '=>', hit ? `${hit.trackName} / ${hit.artistName} / ${hit.collectionName}` : 'NONE')
   }
   out.push({
-    id: m.imdb, title: m.title, year: m.year,
+    id: m.imdb, title: m.title, year: m.year, level: levels[m.title] ?? 'medium',
     genres: genres[m.title] ?? [],
     directors: uniq(f.P57 ?? []), countries: uniq((f.P495 ?? []).map(country)), studios: uniq((f.P272 ?? []).map(studio)),
     runtime: Math.round(minutes(+[...(f.P2047 ?? [])].sort((a, b) => a - b)[0])) || null,

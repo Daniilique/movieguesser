@@ -1,12 +1,13 @@
 import data from './data/movies.json'
 
 export type Movie = {
-  id: string; title: string; year: number; genres: string[]; directors: string[]; countries: string[]
+  id: string; title: string; year: number; level: Level; genres: string[]; directors: string[]; countries: string[]
   studios: string[]; runtime: number; cast: string[]
   portraits?: { name: string; img: string; page: string }[]
   frames?: string[]; ratio?: number; quote?: string
   track?: { name: string; artist: string; url: string; link: string }
 }
+export type Level = 'easy' | 'medium' | 'hard'
 export type Mode = 'screenshot' | 'cast' | 'soundtrack' | 'quote'
 
 export const movies = data as Movie[]
@@ -17,10 +18,16 @@ export const MODES: { id: Mode; name: string; blurb: string }[] = [
   { id: 'soundtrack', name: 'Soundtrack', blurb: 'Name the film from 30 seconds of music' },
   { id: 'quote', name: 'Quote', blurb: 'Name the film from one line' },
 ]
-export const ROUNDS = 5
+/** One round per level, in this order. */
+export const LEVELS: Level[] = ['easy', 'medium', 'hard']
+export const ROUNDS = LEVELS.length
 /** Points for a correct answer, by number of clues opened. */
-export const POINTS = [5000, 3500, 2000, 1000]
-export const GAME_MAX = ROUNDS * POINTS[0]
+export const POINTS: Record<Level, number[]> = {
+  easy: [5000, 3500, 2000, 1000],
+  medium: [8000, 5600, 3200, 1600],
+  hard: [12000, 8400, 4800, 2400],
+}
+export const GAME_MAX = LEVELS.reduce((s, l) => s + POINTS[l][0], 0)
 export const DAY_MAX = GAME_MAX * MODES.length
 
 const pools: Record<Mode, Movie[]> = {
@@ -57,6 +64,7 @@ function shuffle<T>(list: T[], random: () => number) {
   }
   return a
 }
+export const tier = (mode: Mode, level: Level) => pools[mode].filter(m => m.level === level)
 /** Deals the pool like a shuffled deck: no film repeats until the deck runs out, then it is reshuffled. */
 function deal(pool: Movie[], perDay: number, name: string, key: string) {
   const days = Math.floor(pool.length / perDay), n = dayNumber(key) - 1
@@ -76,11 +84,11 @@ function programme(key: string) {
     })
   }
   const order: Mode[] = ['soundtrack', 'screenshot', 'quote', 'cast']
-  const games = Object.fromEntries(order.map(m => [m, pick(pools[m], ROUNDS, m)])) as Record<Mode, Movie[]>
+  const games = Object.fromEntries(order.map(m => [m, LEVELS.flatMap(l => pick(tier(m, l), 1, `${m}:${l}`))])) as Record<Mode, Movie[]>
   return { ...games, moviedle: pick(movies, 1, 'moviedle')[0] }
 }
 export const dailyRounds = (mode: Mode, key: string) => programme(key)[mode]
-export const randomRounds = (mode: Mode) => shuffle(pools[mode], Math.random).slice(0, ROUNDS)
+export const randomRounds = (mode: Mode) => LEVELS.map(l => shuffle(tier(mode, l), Math.random)[0])
 export const dailyMoviedle = (key: string) => programme(key).moviedle
 export const randomMovie = () => movies[Math.floor(Math.random() * movies.length)]
 
@@ -129,7 +137,7 @@ export type Game = { rounds: Round[]; clues: number }
 export type Dle = { guesses: string[]; gaveUp?: boolean }
 export type Day = { games: Partial<Record<Mode, Game>>; dle?: Dle; onDay?: boolean }
 export type Save = Record<string, Day>
-const KEY = 'movieguessr:v1'
+const KEY = 'movieguessr:v2'
 export function load(): Save { try { return JSON.parse(localStorage.getItem(KEY) ?? '{}') ?? {} } catch { return {} } }
 export function update(key: string, change: (d: Day) => void) {
   const save = load(), day = (save[key] ??= { games: {} })

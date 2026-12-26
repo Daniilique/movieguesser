@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { DAY_MAX, FIRST_DAY, MODES, Save, addDays, dayKey, dayNumber, dayScore, gameScore, isPlayable, load, stats } from './game'
+import { DAY_MAX, FIRST_DAY, MODES, ROUNDS, Save, addDays, dayKey, dayNumber, dayScore, gameScore, isPlayable, load, stats } from './game'
 import { Play } from './Play'
 import { Moviedle } from './Moviedle'
 
@@ -61,7 +61,7 @@ function Home({ day }: { day: string }) {
                 <a href={`#/play/${m.id}${suffix}`}>
                   <b>{m.name}</b>
                   <span className="blurb">{m.blurb}</span>
-                  <span className="state">{n === 5 ? <strong>{fmt(gameScore(g))}</strong> : n > 0 || g?.clues ? `Round ${n + 1} of 5` : 'Play'}</span>
+                  <span className="state">{n === ROUNDS ? <strong>{fmt(gameScore(g))}</strong> : n > 0 || g?.clues ? `Round ${n + 1} of ${ROUNDS}` : 'Play'}</span>
                 </a>
               </li>
             )
@@ -85,7 +85,7 @@ function Home({ day }: { day: string }) {
           <div><dt>Best day</dt><dd>{fmt(s.top)}</dd></div>
         </dl>
         <h2>Keep playing</h2>
-        <p>Random films, no limit. These don't count towards your score.</p>
+        <p>Three random films at a time, no limit. These don't count towards your score.</p>
         <p className="chips">
           {MODES.map(m => <a key={m.id} href={`#/unlimited/${m.id}`}>{m.name}</a>)}
           <a href="#/unlimited/moviedle">Moviedle</a>
@@ -104,7 +104,7 @@ function Archive() {
       {days.length === 0 && <p>Today is the first day. Come back tomorrow.</p>}
       <ul>
         {days.map(d => {
-          const done = MODES.filter(m => save[d]?.games[m.id]?.rounds.length === 5).length
+          const done = MODES.filter(m => save[d]?.games[m.id]?.rounds.length === ROUNDS).length
           return <li key={d}><a href={`#/day/${d}`}><b>{dayNumber(d)}</b><span>{longDate(d)}</span><span>{done ? `${fmt(dayScore(save[d]))}, ${done} of 4 played` : 'Not played'}</span></a></li>
         })}
       </ul>
