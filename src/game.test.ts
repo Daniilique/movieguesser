@@ -73,6 +73,23 @@ describe('moviedle', () => {
     expect(c.Year).toMatchObject({ state: 'near', arrow: 'up' })
   })
 })
+describe('guessing', () => {
+  const film = g.exact('Inception')!, miss = ['Heat', 'Alien', 'Shrek', 'Jaws'].map(t => g.exact(t)!)
+  it('opens a clue on each miss and ends the round on the fourth', () => {
+    let game: g.Game = { rounds: [], clues: 0 }
+    for (let i = 0; i < 3; i++) {
+      game = g.takeGuess(game, film, miss[i])
+      expect(game).toMatchObject({ clues: i + 1, rounds: [] })
+    }
+    game = g.takeGuess(game, film, miss[3])
+    expect(game).toMatchObject({ clues: 0, wrong: [], rounds: [{ score: 0, clues: 3, wrong: miss.map(m => m.id) }] })
+  })
+  it('scores a right guess by clues open', () => {
+    const points = g.POINTS[film.level]
+    expect(g.takeGuess({ rounds: [], clues: 0 }, film, film).rounds[0].score).toBe(points[0])
+    expect(g.takeGuess(g.takeGuess({ rounds: [], clues: 0 }, film, miss[0]), film, film).rounds[0].score).toBe(points[1])
+  })
+})
 describe('progress', () => {
   it('counts streaks from days played on time', () => {
     const d = { games: {}, onDay: true }

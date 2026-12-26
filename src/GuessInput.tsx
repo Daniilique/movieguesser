@@ -1,8 +1,8 @@
 import { FormEvent, useId, useRef, useState } from 'react'
 import { Movie, exact, search } from './game'
 
-/** Film title combobox. onGuess gets null when the player skips. */
-export function GuessInput({ onGuess, exclude, allowSkip }: { onGuess: (m: Movie | null) => void; exclude?: string[]; allowSkip?: boolean }) {
+/** Film title combobox. */
+export function GuessInput({ onGuess, exclude }: { onGuess: (m: Movie) => void; exclude?: string[] }) {
   const [text, setText] = useState(''), [open, setOpen] = useState(false), [at, setAt] = useState(-1), [error, setError] = useState('')
   const id = useId(), input = useRef<HTMLInputElement>(null)
   const options = open ? search(text, exclude) : []
@@ -39,7 +39,6 @@ export function GuessInput({ onGuess, exclude, allowSkip }: { onGuess: (m: Movie
         )}
       </div>
       <button className="primary">Guess</button>
-      {allowSkip && <button type="button" className="quiet" onClick={() => { setText(''); onGuess(null) }}>Skip</button>}
       <p id={id + 'e'} className="error" role="alert">{error}</p>
     </form>
   )

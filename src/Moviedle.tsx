@@ -32,7 +32,7 @@ export function Moviedle({ day }: { day: string | null }) {
       ) : (
         <>
           <p className="intro">Guess any film. Each guess shows what it shares with the answer. Arrows point towards the right year and length.</p>
-          <GuessInput onGuess={m => m && save({ ...state, guesses: [...state.guesses, m.id] })} exclude={state.guesses} />
+          <GuessInput onGuess={m => save({ ...state, guesses: [...state.guesses, m.id] })} exclude={state.guesses} />
           <div className="hints">
             <Hint label="Quote or genre" at={5} n={n}>{film.quote ? `“${film.quote}”` : film.genres.join(', ')}</Hint>
             <Hint label="Title letters" at={8} n={n}><span className="letters">{titleHint(film.title)}</span></Hint>

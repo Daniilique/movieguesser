@@ -132,8 +132,9 @@ export function compare(guess: Movie, answer: Movie): Cell[] {
 }
 
 // ---- progress, kept in this browser ----
-export type Round = { id: string; guess: string | null; clues: number; score: number }
-export type Game = { rounds: Round[]; clues: number }
+export type Round = { id: string; guess: string | null; clues: number; score: number; wrong?: string[] }
+/** `clues` and `wrong` describe the round in progress. */
+export type Game = { rounds: Round[]; clues: number; wrong?: string[] }
 export type Dle = { guesses: string[]; gaveUp?: boolean }
 export type Day = { games: Partial<Record<Mode, Game>>; dle?: Dle; onDay?: boolean }
 export type Save = Record<string, Day>
@@ -144,6 +145,12 @@ export function update(key: string, change: (d: Day) => void) {
   change(day)
   if (key === dayKey()) day.onDay = true
   try { localStorage.setItem(KEY, JSON.stringify(save)) } catch { /* private mode: the game still works, it just isn't remembered */ }
+}
+/** A wrong guess opens the next clue; with every clue open it ends the round. */
+export function takeGuess(game: Game, film: Movie, guess: Movie): Game {
+  const right = guess.id === film.id, points = POINTS[film.level], wrong = [...(game.wrong ?? []), ...(right ? [] : [guess.id])]
+  if (!right && game.clues < points.length - 1) return { ...game, clues: game.clues + 1, wrong }
+  return { rounds: [...game.rounds, { id: film.id, guess: guess.id, clues: game.clues, score: right ? points[game.clues] : 0, wrong }], clues: 0, wrong: [] }
 }
 export const gameScore = (g?: Game) => g?.rounds.reduce((s, r) => s + r.score, 0) ?? 0
 export const dayScore = (d?: Day) => d ? MODES.reduce((s, m) => s + gameScore(d.games[m.id]), 0) : 0

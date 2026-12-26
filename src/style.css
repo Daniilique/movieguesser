@@ -97,7 +97,7 @@ aside p { color: var(--mist); }
 .clue:disabled { color: var(--mist); cursor: default; }
 .sound .primary { background: var(--red); color: #fff; min-width: 180px; }
 .sound .primary:hover { background: #b32413; }
-.guess { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; max-width: 640px; margin: 0 auto; }
+.guess { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; max-width: 640px; margin: 0 auto; }
 .combo { position: relative; }
 .combo input { width: 100%; padding: 12px 14px; border-radius: 4px; border: 0; background: var(--card); color: var(--ink); }
 .combo input::placeholder { color: var(--faded); }
@@ -105,6 +105,8 @@ aside p { color: var(--mist); }
 .combo li { padding: 10px 14px; cursor: pointer; }
 .combo li:hover, .combo [aria-selected=true] { background: var(--slot); }
 .error { grid-column: 1 / -1; min-height: 24px; color: var(--bulb); }
+.missed { text-align: center; color: #ff9384; }
+.missed:not(:empty) { margin-bottom: 14px; }
 .clues { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 18px; color: var(--mist); }
 .clues strong { color: var(--card); }
 .reveal { text-align: center; display: grid; gap: 8px; justify-items: center; }
@@ -151,7 +153,7 @@ aside p { color: var(--mist); }
   .board a { padding: 12px; }
   .faces { grid-template-columns: repeat(2, 1fr); max-width: 340px; margin-inline: auto; }
   .bar h1 { font-size: 26px; }
-  .guess { grid-template-columns: 1fr 1fr; } .combo { grid-column: 1 / -1; }
+  .guess { grid-template-columns: minmax(0, 1fr); }
   .guesses dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .archive li a { grid-template-columns: 44px 1fr; } .archive li span:last-child { grid-column: 2; color: var(--mist); }
 }
