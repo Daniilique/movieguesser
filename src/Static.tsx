@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 
-const FRAME_MS = 70
+// Light greys only and a slow flicker: full black-and-white noise is hard on the eyes
+const FRAME_MS = 120, DARKEST = 170, RANGE = 70
 
 /** Untuned-TV noise filling its parent. One still frame for people who ask for less motion. */
 export function Static({ w = 480, h = 240 }: { w?: number; h?: number }) {
@@ -10,7 +11,7 @@ export function Static({ w = 480, h = 240 }: { w?: number; h?: number }) {
     if (!ctx) return
     const image = ctx.createImageData(w, h), px = new Uint32Array(image.data.buffer)
     const draw = () => {
-      for (let i = 0; i < px.length; i++) { const v = Math.random() * 256 | 0; px[i] = 0xff000000 | v << 16 | v << 8 | v }
+      for (let i = 0; i < px.length; i++) { const v = DARKEST + Math.random() * RANGE | 0; px[i] = 0xff000000 | v << 16 | v << 8 | v }
       ctx.putImageData(image, 0, 0)
     }
     draw()

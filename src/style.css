@@ -108,7 +108,7 @@ footer p { max-width: 1120px; margin: 0 auto; padding: 18px 24px; }
 .blank { position: relative; isolation: isolate; display: grid; place-items: center; background: var(--plum); }
 .blank.small { font: inherit; padding: 8px; }
 .faces span { display: block; padding: 9px 4px; line-height: 1.25; font-weight: 600; }
-.line { position: relative; isolation: isolate; background: #777; padding: clamp(32px, 7vw, 72px) clamp(20px, 6vw, 60px); text-align: center; }
+.line { position: relative; isolation: isolate; background: #cdcdcd; padding: clamp(32px, 7vw, 72px) clamp(20px, 6vw, 60px); text-align: center; }
 .line blockquote { font: italic 600 clamp(28px, 5vw, 46px)/1.5 var(--display); text-wrap: balance; }
 .line span { background: var(--plum); padding: 0 .35em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .line p span { padding-block: .3em; }
