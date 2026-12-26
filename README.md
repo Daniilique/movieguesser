@@ -2,6 +2,8 @@
 
 A daily movie quiz inspired by [AniGuessr](https://aniguessr.com/): Screenshot, Cast, Soundtrack, Quote and Moviedle.
 
+Play it at https://daniilique.github.io/movieguesser/. Every push to `main` is tested and published there.
+
     npm install
     npm run dev      # play locally
     npm test
@@ -22,4 +24,4 @@ Changing the list reshuffles the daily films, including past days.
 ## Media
 
 Images and music are linked, not stored: YouTube trailer thumbnails, Wikimedia Commons portraits and Apple Music previews.
-Check their terms and film image rights before running this publicly or with ads.
+They belong to their owners.
