@@ -1,7 +1,7 @@
 import data from './data/movies.json'
 
 export type Movie = {
-  id: string; title: string; year: number; level: Level; genres: string[]; directors: string[]; countries: string[]
+  id: string; title: string; year: number; level: Level; added?: string; genres: string[]; directors: string[]; countries: string[]
   studios: string[]; runtime: number; cast: string[]
   portraits?: { name: string; img: string; page: string }[]
   frames?: string[]; ratio?: number; quote?: string
@@ -65,18 +65,22 @@ function shuffle<T>(list: T[], random: () => number) {
   return a
 }
 export const tier = (mode: Mode, level: Level) => pools[mode].filter(m => m.level === level)
+const seasons = [...new Set([FIRST_DAY, ...movies.flatMap(m => m.added ?? [])])].sort()
 /** Deals the pool like a shuffled deck: no film repeats until the deck runs out, then it is reshuffled. */
-function deal(pool: Movie[], perDay: number, name: string, key: string) {
-  const days = Math.floor(pool.length / perDay), n = dayNumber(key) - 1
-  const deck = shuffle(pool, rng(`${name}:${Math.floor(n / days)}`))
+function deal(pool: Movie[], perDay: number, name: string, key: string, start: string) {
+  const days = Math.floor(pool.length / perDay), n = dayNumber(key) - dayNumber(start)
+  const deck = shuffle(pool, rng(`${name}:${start === FIRST_DAY ? '' : `${start}:`}${Math.floor(n / days)}`))
   const at = (n % days) * perDay
   return deck.slice(at, at + perDay)
 }
 /** Smallest pools first: a film already used today is swapped in the later game, so no game spoils another. */
 function programme(key: string) {
+  // Films added later start a fresh deck on their date, so earlier days keep the films they had.
+  const start = seasons.findLast(d => d <= key) ?? FIRST_DAY
+  const live = (pool: Movie[]) => pool.filter(m => (m.added ?? FIRST_DAY) <= start)
   const used = new Set<string>()
   const pick = (pool: Movie[], perDay: number, name: string) => {
-    const spare = shuffle(pool, rng(`${name}:swap:${key}`)), dealt = deal(pool, perDay, name, key)
+    const spare = shuffle(pool, rng(`${name}:swap:${key}`)), dealt = deal(pool, perDay, name, key, start)
     return dealt.map(m => {
       const film = used.has(m.id) ? spare.find(x => !used.has(x.id) && !dealt.includes(x))! : m
       used.add(film.id)
@@ -84,8 +88,8 @@ function programme(key: string) {
     })
   }
   const order: Mode[] = ['soundtrack', 'screenshot', 'quote', 'cast']
-  const games = Object.fromEntries(order.map(m => [m, LEVELS.flatMap(l => pick(tier(m, l), 1, `${m}:${l}`))])) as Record<Mode, Movie[]>
-  return { ...games, moviedle: pick(movies, 1, 'moviedle')[0] }
+  const games = Object.fromEntries(order.map(m => [m, LEVELS.flatMap(l => pick(live(tier(m, l)), 1, `${m}:${l}`))])) as Record<Mode, Movie[]>
+  return { ...games, moviedle: pick(live(movies), 1, 'moviedle')[0] }
 }
 export const dailyRounds = (mode: Mode, key: string) => programme(key)[mode]
 export const randomRounds = (mode: Mode) => LEVELS.map(l => shuffle(tier(mode, l), Math.random)[0])

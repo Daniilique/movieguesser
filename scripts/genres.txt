@@ -45,3 +45,61 @@ Animation, Comedy, Family: Shrek; Toy Story; Ratatouille; Monsters, Inc.
 Animation, Adventure, Family: Finding Nemo; The Lion King; Up; WALL-E; The Incredibles
 Animation, Musical, Family: Frozen; Coco
 Animation, Fantasy, Family: Spirited Away
+Sci-Fi, Adventure: Dune: Part Two; The Martian; Planet of the Apes; Jurassic World; Star Wars: The Force Awakens; Return of the Jedi
+Animation, Comedy, Family: Inside Out; Inside Out 2; The Lego Movie; Despicable Me; Kung Fu Panda; Madagascar; Ice Age; Cars; Zootopia
+Action, Comedy: Deadpool & Wolverine; Thor: Ragnarok; Suicide Squad; Kingsman: The Secret Service; Lethal Weapon; Beverly Hills Cop; Rush Hour
+Fantasy, Musical: Wicked
+Action, Drama: Gladiator II; Seven Samurai
+Action, Crime: The Batman; Fast & Furious; The Fast and the Furious; Furious 7
+Action, Adventure: Spider-Man: No Way Home; King Kong; Indiana Jones and the Last Crusade
+Animation, Action, Adventure: Spider-Man: Into the Spider-Verse
+Action, Sci-Fi: Avengers: Infinity War; Captain America: Civil War; Man of Steel; Venom; X-Men; Watchmen; Transformers; Independence Day; Total Recall; Edge of Tomorrow; Godzilla
+Action, Fantasy: Doctor Strange; Wonder Woman; Aquaman
+Action, Thriller: V for Vendetta; Casino Royale; Goldfinger; No Time to Die; The Bourne Identity; Taken; Speed; Con Air; Face/Off
+Action, History: 300
+Crime, Thriller: Sin City; Nightcrawler; Prisoners; Zodiac; Basic Instinct
+Crime, Comedy: Ocean's Eleven; The Italian Job; Snatch; Lock, Stock and Two Smoking Barrels; Knives Out; Glass Onion
+Sci-Fi, Thriller: The Day After Tomorrow; Minority Report; Ex Machina
+Sci-Fi, Drama: Arrival
+Sci-Fi, Action: District 9
+Drama, History: Apollo 13; The King's Speech; 12 Years a Slave; The Imitation Game; Braveheart; Troy; The Last Samurai
+Fantasy, Adventure: The Hobbit: An Unexpected Journey; Harry Potter and the Prisoner of Azkaban; The Chronicles of Narnia: The Lion, the Witch and the Wardrobe; Jumanji
+Fantasy, Comedy: Charlie and the Chocolate Factory; Beetlejuice; Poor Things
+Fantasy, Romance: Edward Scissorhands; Ghost; The Shape of Water
+Horror, Comedy: Gremlins
+Comedy, Adventure: The Goonies
+Comedy, Family: Mrs. Doubtfire
+Comedy: Ace Ventura: Pet Detective; Liar Liar; The Hangover; Superbad; Borat; Napoleon Dynamite; Anchorman: The Legend of Ron Burgundy; Zoolander; Austin Powers: International Man of Mystery; Airplane!
+Comedy, Music: School of Rock; The Blues Brothers
+Comedy, Fantasy: Monty Python and the Holy Grail
+Comedy, Romance: Some Like It Hot; Notting Hill; Love Actually; Bridget Jones's Diary; When Harry Met Sally...
+Drama, Romance: The Notebook; Romeo + Juliet; The Bodyguard; Slumdog Millionaire; Brokeback Mountain; Lost in Translation
+Drama, Music: A Star Is Born; Flashdance; Footloose
+Musical, Drama: The Greatest Showman
+Musical, Romance: Mamma Mia!; Moulin Rouge!
+Musical, Crime: Chicago
+Drama: Rocky III; Million Dollar Baby; Creed; Good Will Hunting; Dead Poets Society; Rain Man; A Beautiful Mind; Moonlight; Citizen Kane; 12 Angry Men; One Flew Over the Cuckoo's Nest; Raging Bull
+Drama, War: The Pianist
+Drama, Adventure: The Revenant; Easy Rider
+War, Drama: 1917; Dunkirk; Hacksaw Ridge; Platoon; The Deer Hunter
+Western, Drama: Dances with Wolves; Unforgiven; Once Upon a Time in the West
+Sci-Fi, Romance: Her; Eternal Sunshine of the Spotless Mind
+Crime, Drama: Drive; Chinatown
+Drama, Thriller: Gone Girl
+Horror, Thriller: Misery; Saw; The Birds
+Horror: Carrie; A Nightmare on Elm Street; Poltergeist; The Ring; The Conjuring; Hereditary; Midsommar; The Blair Witch Project
+Horror, Sci-Fi: A Quiet Place
+Sci-Fi, Horror: I Am Legend
+Comedy, Horror: Zombieland; Shaun of the Dead
+Animation, Adventure, Family: How to Train Your Dragon; Big Hero 6
+Animation, Musical, Family: Aladdin; Beauty and the Beast; The Little Mermaid; The Jungle Book; Mulan; Tarzan; Moana; Encanto; The Nightmare Before Christmas
+Animation, Fantasy, Adventure: Princess Mononoke
+Animation, Fantasy, Family: My Neighbor Totoro
+Animation, Fantasy, Romance: Howl's Moving Castle; Your Name
+Animation, Sci-Fi: Akira
+Action, Romance: Crouching Tiger, Hidden Dragon
+Drama, Comedy: Little Miss Sunshine; Lady Bird; Birdman; The Royal Tenenbaums; The Graduate
+Comedy, Drama: Juno
+Thriller, Romance: Vertigo
+Thriller: Rear Window
+Western, Comedy: Butch Cassidy and the Sundance Kid

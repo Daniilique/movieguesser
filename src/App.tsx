@@ -3,6 +3,7 @@ import { DAY_MAX, FIRST_DAY, MODES, ROUNDS, Save, addDays, dailyMoviedle, dayKey
 import { Play } from './Play'
 import { Moviedle } from './Moviedle'
 import { Reels } from './Reels'
+import { SCENES, Scene } from './Scene'
 
 const fmt = (n: number) => n.toLocaleString('en-US')
 const longDate = (key: string) => new Date(key + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' })
@@ -35,6 +36,8 @@ export function App() {
         <nav><a href="#/">Today</a><a href="#/archive">Past days</a></nav>
       </header>
       <main>{view}</main>
+      {/* On the shelf the tapes carry the scenes; elsewhere they stand along the bottom of the wall */}
+      {page && page !== 'day' && <div className="wall">{(SCENES.includes(a) ? [a] : SCENES).map(s => <Scene key={s} id={s} />)}</div>}
       <footer>
         Facts from Wikidata, portraits from Wikimedia Commons, frames from YouTube trailers, music previews from Apple Music.
         Films and images belong to their owners.
@@ -95,6 +98,7 @@ function Tape({ id, name, blurb, href, state, done, total }: { id: string; name:
       <a href={href}>
         <b>{name}</b>
         <span className="blurb">{blurb}</span>
+        <Scene id={id} />
         <Reels done={done} total={total} />
         <span className="state">{state}</span>
       </a>

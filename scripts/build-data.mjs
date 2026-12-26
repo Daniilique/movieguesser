@@ -39,9 +39,11 @@ const country = s => s === "People's Republic of China" ? 'China' : s
 // Wikidata has a few runtimes in seconds
 const minutes = n => n > 600 ? n / 60 : n
 
-const movies = fs.readFileSync('scripts/movies.txt', 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#')).map(l => {
+let added // '@ date' lines: films below join the daily draw on that day
+const movies = fs.readFileSync('scripts/movies.txt', 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#')).flatMap(l => {
+  if (l.startsWith('@')) { added = l.slice(1).trim(); return [] }
   const [title, year, quote, song] = l.split('|')
-  return { title, year: +year, quote: quote || undefined, song }
+  return { title, year: +year, quote: quote || undefined, song, added }
 })
 
 // 1. Match titles to Wikidata films
@@ -95,7 +97,7 @@ for (const c of chunk(uniq(found.flatMap(m => m.castQ)), 150)) {
 const fileName = u => decodeURIComponent(u.split('/').pop()).replace(/_/g, ' ')
 const thumbs = {}
 for (const c of chunk(uniq(Object.values(people).filter(p => p.img).map(p => fileName(p.img))), 50)) {
-  const j = await get('https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url&iiurlwidth=330&titles=' + encodeURIComponent(c.map(f => 'File:' + f).join('|')))
+  const j = await get('https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url&iiurlwidth=330&titles=' + encodeURIComponent(c.map(f => 'File:' + f).join('|')), 1500)
   const from = Object.fromEntries((j?.query.normalized ?? []).map(n => [n.to, n.from]))
   for (const p of Object.values(j?.query.pages ?? {})) {
     const i = p.imageinfo?.[0]
@@ -131,7 +133,7 @@ for (const m of found) {
   const portraits = cast.slice(0, 8).filter(p => p.img && thumbs[fileName(p.img)]).sort((a, b) => a.links - b.links).slice(-4)
     .map(p => ({ name: p.name, img: thumbs[fileName(p.img)]?.thumb, page: thumbs[fileName(p.img)]?.page }))
   let track
-  if (m.song) {
+  if (m.song && !process.argv.includes('--no-songs')) {
     const [artist, ...rest] = m.song.split(' - '), name = rest.join(' - ')
     const j = await get(`https://itunes.apple.com/search?entity=song&limit=25&country=US&term=${encodeURIComponent(artist + ' ' + name)}`, 3200)
     const res = (j?.results ?? []).filter(r => r.previewUrl)
@@ -141,7 +143,7 @@ for (const m of found) {
     console.log('song', m.title, '=>', hit ? `${hit.trackName} / ${hit.artistName} / ${hit.collectionName}` : 'NONE')
   }
   out.push({
-    id: m.imdb, title: m.title, year: m.year, level: levels[m.title] ?? 'medium',
+    id: m.imdb, title: m.title, year: m.year, level: levels[m.title] ?? 'medium', added: m.added,
     genres: genres[m.title] ?? [],
     directors: uniq(f.P57 ?? []), countries: uniq((f.P495 ?? []).map(country)), studios: uniq((f.P272 ?? []).map(studio)),
     runtime: Math.round(minutes(+[...(f.P2047 ?? [])].sort((a, b) => a - b)[0])) || null,

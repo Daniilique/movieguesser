@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { GAME_MAX, Game, MODES, Mode, Movie, POINTS, ROUNDS, byId, dailyRounds, gameScore, load, longTitle, randomRounds, shareText, takeGuess, titleHint, update } from './game'
+import { GAME_MAX, Game, MODES, Mode, Movie, POINTS, ROUNDS, byId, dailyRounds, fold, gameScore, load, longTitle, randomRounds, shareText, takeGuess, titleHint, update } from './game'
 import { GuessInput } from './GuessInput'
 import { Reels } from './Reels'
 
@@ -74,7 +74,7 @@ function Stage({ mode, film, clues }: { mode: Mode; film: Movie; clues: number }
     <div className="stage sound">
       <Player url={film.track!.url} />
       {clues >= 1 && <p>{film.year}, {film.genres.join(', ')}</p>}
-      {clues >= 2 && <p>Music by {film.track!.artist}. Film directed by {film.directors.join(', ')}</p>}
+      {clues >= 2 && <p>{!fold(film.track!.artist).includes(fold(film.title)) && `Music by ${film.track!.artist}. `}Film directed by {film.directors.join(', ')}</p>}
     </div>
   )
   if (mode === 'quote') return (

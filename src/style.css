@@ -31,6 +31,14 @@ footer { max-width: 1120px; width: 100%; margin: 0 auto; padding: 20px 24px; fon
 .spin .hub { animation: spin 2.400s linear infinite; }
 @keyframes spin { to { transform: rotate(-360deg); } }
 
+/* Movie silhouettes */
+.scene { display: block; fill: currentColor; color: var(--plum); }
+.limb { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.glow { fill: #fff; opacity: .5; }
+.wall { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: flex-end; gap: 12px; border-bottom: 3px solid #9dbaca; }
+.wall .scene { color: #9dbaca; width: min(300px, 62%); min-width: 0; }
+.wall .scene:not(:only-child) { width: 20%; }
+
 /* Home: tapes on a shelf */
 .today { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6px 24px; margin: 20px 0 44px; }
 .today h1 { font-size: clamp(42px, 7vw, 76px); grid-column: 1 / -1; }
@@ -43,14 +51,15 @@ footer { max-width: 1120px; width: 100%; margin: 0 auto; padding: 20px 24px; fon
 .tape.quote { --bg: var(--violet); --s1: var(--pink); --s2: var(--tomato); }
 .tape.moviedle { --bg: var(--pink); --fg: var(--plum); --s1: var(--violet); --s2: var(--teal); }
 .tape a {
-  display: flex; flex-direction: column; height: 372px; padding: 18px 16px 16px; color: var(--fg); text-decoration: none; border-radius: 5px 5px 0 0;
+  display: flex; flex-direction: column; height: 404px; padding: 18px 16px 16px; color: var(--fg); text-decoration: none; border-radius: 5px 5px 0 0;
   background: linear-gradient(168deg, transparent 43%, var(--s1) 43.200% 48.500%, transparent 48.700% 50.300%, var(--s2) 50.500% 55.800%, transparent 56%) var(--bg);
   transition: transform .18s;
 }
 .tape a:hover, .tape a:focus-visible { transform: translateY(-14px); }
 .tape b { font: italic 800 clamp(23px, 2.500vw, 30px)/1 var(--display); letter-spacing: -.03em; }
 .tape .blurb { margin-top: 10px; line-height: 1.35; font-weight: 500; }
-.tape .reels { margin-top: auto; }
+.tape .scene { margin-top: auto; width: 100%; }
+.tape .reels { margin-top: -1px; }
 .tape .state { margin-top: 10px; background: var(--label); color: var(--plum); border-radius: 3px; padding: 7px 10px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
 .below { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 48px; }
 .below h2 { font-size: 28px; margin-bottom: 8px; }
@@ -160,9 +169,10 @@ footer { max-width: 1120px; width: 100%; margin: 0 auto; padding: 20px 24px; fon
   .tape:last-child a { border-radius: 4px 4px 0 0; }
   .tape a:hover, .tape a:focus-visible { transform: translateX(8px); }
   .tape b { font-size: 27px; align-self: end; }
-  .tape .blurb { margin-top: 3px; font-size: 15px; grid-row: 2; padding-right: 26px; }
-  .tape .reels { margin: 0; }
-  .tape .state { margin-top: 5px; padding: 3px 6px; font-size: 14px; align-self: start; }
+  .tape .blurb { margin-top: 3px; font-size: 15px; grid-row: 2 / 4; padding-right: 26px; }
+  .tape .scene { grid-column: 2; grid-row: 1; margin: 0; }
+  .tape .reels { grid-column: 2; grid-row: 2; margin: -1px 0 0; }
+  .tape .state { grid-column: 2; grid-row: 3; margin-top: 5px; padding: 3px 6px; font-size: 14px; align-self: start; }
   .today { margin: 8px 0 24px; }
   .below { grid-template-columns: 1fr; gap: 36px; margin-top: 36px; }
 }

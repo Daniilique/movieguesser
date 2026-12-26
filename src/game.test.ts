@@ -42,8 +42,13 @@ describe('daily picks', () => {
     }
   })
   it('do not repeat a film until the deck is used up', () => {
-    const seen = Array.from({ length: 15 }, (_, i) => g.dailyRounds('soundtrack', g.addDays(g.FIRST_DAY, i))).flat().map(m => m.id)
+    const seen = Array.from({ length: 15 }, (_, i) => g.dailyRounds('soundtrack', g.addDays('2027-01-01', i))).flat().map(m => m.id)
     expect(new Set(seen).size).toBe(45)
+  })
+  it('only uses films from the day they were added', () => {
+    const added = g.movies.map(m => m.added).filter(d => d !== undefined).sort()[0]
+    for (let d = g.FIRST_DAY; d < added; d = g.addDays(d, 1))
+      for (const m of [...g.MODES.flatMap(x => g.dailyRounds(x.id, d)), g.dailyMoviedle(d)]) expect(m.added).toBeUndefined()
   })
   it('rejects bad or future dates', () => {
     expect(g.isPlayable('2026-12-26', '2026-12-26')).toBe(true)
